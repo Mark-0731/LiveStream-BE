@@ -1,0 +1,38 @@
+# Simple MediaMTX Configuration for Live Streaming
+
+# General settings
+logLevel: info
+logDestinations: [stdout]
+
+# API settings (for monitoring streams)
+api: yes
+apiAddress: :9997
+
+# RTMP settings (for OBS streaming)
+rtmp: yes
+rtmpAddress: :1935
+
+# RTSP settings (for VLC viewing)
+rtsp: yes
+rtspAddress: :8554
+
+# HLS settings (for web viewing)
+hls: yes
+hlsAddress: :8888
+hlsAllowOrigin: "*"
+hlsVariant: lowLatency
+hlsSegmentCount: 7
+hlsSegmentDuration: 1s
+hlsPartDuration: 200ms
+hlsDirectory: ./hls
+
+# WebRTC settings (for low latency)
+webrtc: yes
+webrtcAddress: :8889
+webrtcAllowOrigin: "*"
+
+# Simple path settings - single quality streaming
+paths:
+  all:
+    source: publisher
+    sourceOnDemand: no
